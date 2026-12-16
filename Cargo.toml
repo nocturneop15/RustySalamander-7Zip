@@ -2,7 +2,7 @@
 name = "sal-plugin-7zip"
 description = "RustySalamander plugin: archives as folders through 7-Zip's library (7z.dll)"
 # the plugin's own version, apart from the program's
-version = "0.6.1-alpha"
+version = "0.6.2-alpha"
 edition = "2021"
 rust-version = "1.89"
 license = "GPL-2.0-or-later"

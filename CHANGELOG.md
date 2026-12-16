@@ -1,6 +1,10 @@
 # 7-Zip archives plugin: changelog
 
-The plugin's own versions, apart from the program's. Releases are tagged `7zip-v<version>` in the RustySalamander repository.
+The plugin's own versions, apart from the program's. Releases are tagged `7zip-v<version>` in this repository, RustySalamander-7Zip (before 0.6.2-alpha, in the RustySalamander repository).
+
+## 0.6.2-alpha (2026-12-16)
+
+- **Released from its own repository:** the plugin now lives in [RustySalamander-7Zip](https://github.com/nocturneop15/RustySalamander-7Zip), and its updates come from there; this release is the bridge that moves an installed copy over. Nothing else changed.
 
 ## 0.6.1-alpha (2026-12-15)
 

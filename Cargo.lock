@@ -80,7 +80,7 @@ dependencies = [
 
 [[package]]
 name = "sal-plugin-7zip"
-version = "0.6.1-alpha"
+version = "0.6.2-alpha"
 dependencies = [
  "sal-plugin-api",
  "tempfile",
