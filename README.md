@@ -10,13 +10,25 @@ By hand: close RustySalamander and unzip `7zip-<version>-api<interface>.zip` fro
 
 ## Build
 
-Windows, the GNU Rust toolchain and WinLibs MinGW-w64 (as RustySalamander; `rust-toolchain.toml` picks the target). The program's shared crates (`sal-plugin-api`) come from the RustySalamander repository, at the release tag named in `Cargo.toml`.
+Builds run on Windows 10/11, 64-bit. You need:
+
+1. **Rust** through [rustup](https://rustup.rs), with the **GNU host**: install rustup with `rustup-init.exe --default-host x86_64-pc-windows-gnu`, or after installing run `rustup set default-host x86_64-pc-windows-gnu`. `rust-toolchain.toml` then picks the stable toolchain and the `x86_64-pc-windows-gnu` target on its own.
+2. **MinGW-w64** (the GNU target's linker and C compiler): [WinLibs](https://winlibs.com), `winget install BrechtSanders.WinLibs.POSIX.UCRT`. `env.ps1` puts the WinLibs that winget installed on PATH; any other MinGW-w64 gcc already on PATH works too (the automatic build uses MSYS2's UCRT64 one).
+3. **An internet connection** for the first build: Cargo fetches the dependencies, including RustySalamander's shared crates from [its repository](https://github.com/nocturneop15/RustySalamander) at the tag `v0.9.23-beta`. No copy of RustySalamander is needed next to this folder.
+
+For `7z.dll`, `package.ps1` also needs **`mingw32-make`**, which WinLibs includes. It builds the library once from the 7-Zip source in `third_party` (a few minutes) and reuses it after that; the tests that open archives use it too, so run `.\package.ps1` before `cargo test` to have them all run.
 
 ```powershell
-. .\env.ps1
-cargo test
-.\package.ps1        # target\release\dist: the plugin folder and its release zip
+git clone https://github.com/nocturneop15/RustySalamander-7Zip
+cd RustySalamander-7Zip
+. .\env.ps1          # MinGW on PATH; temporary files into target\tmp
+cargo test          # build and run the tests
+.\package.ps1        # release build → target\release\dist: the plugin folder and its release zip
 ```
+
+**Automatic build:** GitHub Actions (`.github/workflows/build.yml`) builds, tests and packages every push and pull request the same way; the release zip is kept with each run under **Artifacts**.
+
+**A newer RustySalamander:** to build against a later release of the program's crates, change the tag `v0.9.23-beta` everywhere in `Cargo.toml` (also in the `epaint` patch, where there is one) and run `cargo update`.
 
 Releases are tagged `7zip-v<version>`, with the zip `7zip-<version>-api<interface>.zip` attached; the changes are in [CHANGELOG.md](CHANGELOG.md).
 
