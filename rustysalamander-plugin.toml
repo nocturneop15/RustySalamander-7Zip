@@ -1,0 +1,7 @@
+# How RustySalamander lists this plugin when the repository is added in
+# Settings → Plugins → Add repository… (see RustySalamander's docs/PLUGINS.md)
+id = "7zip"
+tag = "7zip-v"
+changelog = "CHANGELOG.md"
+name = { en = "7-Zip archives", cs = "Archivy 7-Zip" }
+description = { en = "Opens zip, 7z, rar, tar, gz, iso, cab and other archives as folders, through 7-Zip's library (7z.dll); 7z, zip, tar and wim archives can also be changed.", cs = "Otevírá archivy zip, 7z, rar, tar, gz, iso, cab a další jako složky pomocí knihovny 7-Zip (7z.dll); archivy 7z, zip, tar a wim lze i měnit." }

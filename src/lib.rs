@@ -265,7 +265,7 @@ mod tests {
 
     /// The library the build made from the 7-Zip source.
     pub fn library_path() -> Option<PathBuf> {
-        let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../third_party/7zip-26.05/CPP/7zip/Bundles/Format7zF/_o").join(LIBRARY);
+        let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("third_party/7zip-26.05/CPP/7zip/Bundles/Format7zF/_o").join(LIBRARY);
         p.is_file().then_some(p)
     }
 

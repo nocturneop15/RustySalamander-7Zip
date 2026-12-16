@@ -3,17 +3,25 @@ name = "sal-plugin-7zip"
 description = "RustySalamander plugin: archives as folders through 7-Zip's library (7z.dll)"
 # the plugin's own version, apart from the program's
 version = "0.6.1-alpha"
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
-authors.workspace = true
+edition = "2021"
+rust-version = "1.89"
+license = "GPL-2.0-or-later"
+authors = ["RustySalamander contributors", "Open Salamander Authors (original C++ code)"]
 
-# A DLL the program loads from plugins\7zip\7zip.spl (sal-app's build puts it there).
+# A DLL the program loads from plugins\7zip\7zip.spl (package.ps1 makes the folder).
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-sal-plugin-api = { path = "../../crates/sal-plugin-api" }
+sal-plugin-api = { git = "https://github.com/nocturneop15/RustySalamander", tag = "v0.9.23-beta" }
 
 [dev-dependencies]
 tempfile = "3"
+
+# a repository of its own, not part of a workspace
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
